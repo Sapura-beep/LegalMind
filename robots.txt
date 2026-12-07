@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sapura-beep.github.io/LegalMind/sitemap.xml

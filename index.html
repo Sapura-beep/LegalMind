@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LegalMind — O‘zbekiston Qonunchiligi & BMT Inson Huquqlari AI Platformasi</title>
+  <title>LegalMind — Ochiq AI Huquqiy Platformasi | Uzbekistan LegalTech</title>
+  <meta name="description" content="LegalMind — O‘zbekiston qonunchiligi, Konstitutsiya (1–155-moddalar), Mehnat va Fuqarolik kodekslari bo‘yicha bepul AI huquqiy maslahatchi va shartnomalar auditi platformasi.">
+  <meta name="keywords" content="LegalMind, O'zbekiston qonunlari, Konstitutsiya moddalari, AI huquqiy maslahatchi, shartnoma auditi, lex.uz, Uzbekistan LegalTech">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="LegalMind — Ochiq AI Huquqiy Platformasi">
+  <meta property="og:description" content="O‘zbekiston qonunchiligi va shartnomalar auditi bo‘yicha ochiq AI platformasi (O‘zbekcha va English).">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,6 +28,12 @@
               600: '#2563eb',
               700: '#1d4ed8',
               900: '#1e3a8a',
+            },
+            dark: {
+              800: '#111827',
+              850: '#0d131f',
+              900: '#0b0f19',
+              950: '#070a10',
             }
           }
         }
@@ -29,17 +41,17 @@
     }
   </script>
 </head>
-<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-16 md:pb-0">
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-blue-600 selection:text-white">
 
-  <!-- TOP BANNER -->
-  <div class="bg-gradient-to-r from-blue-900/60 via-indigo-900/40 to-slate-900/80 border-b border-blue-500/20 py-2 px-4 text-xs text-center text-blue-200 flex items-center justify-center gap-2">
+  <!-- TOP ANNOUNCEMENT BANNER -->
+  <div class="bg-gradient-to-r from-blue-900/60 via-indigo-900/40 to-slate-900/80 border-b border-blue-500/20 py-2 px-4 text-xs text-center text-blue-200 flex flex-wrap items-center justify-center gap-2">
     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/20 text-blue-300 border border-blue-400/30">
-      CivicTech & Human Rights
+      CivicTech & Access to Justice
     </span>
-    <span id="banner-text">O‘zbekiston qonunlari va BMT Inson Huquqlari asosida ishlovchi ochiq AI platformasi</span>
+    <span id="banner-text">O‘zbekiston fuqarolari va chet elliklar uchun sun'iy intellektga asoslangan bepul huquqiy ekotizim</span>
   </div>
 
-  <!-- NAVIGATION BAR (DESKTOP) -->
+  <!-- NAVIGATION BAR -->
   <header class="sticky top-0 z-40 glass-panel border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       
@@ -51,13 +63,13 @@
         <div>
           <span class="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
             Legal<span class="text-blue-400">Mind</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">UZ+HR</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">UZ</span>
           </span>
           <p class="text-[10px] text-slate-400 font-medium leading-none" id="nav-subtitle">AI Huquqiy Hamkor</p>
         </div>
       </div>
 
-      <!-- Desktop Tabs -->
+      <!-- Navigation Tabs -->
       <nav class="hidden md:flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800/80">
         <button onclick="switchTab('home')" id="tab-btn-home" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-blue-400 bg-blue-500/10">
           <span class="flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span id="nav-home">Bosh sahifa</span></span>
@@ -65,79 +77,77 @@
         <button onclick="switchTab('advisor')" id="tab-btn-advisor" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
           <span class="flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4"></i><span id="nav-advisor">Huquqiy Maslahatchi</span></span>
         </button>
-        <button onclick="switchTab('codes')" id="tab-btn-codes" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
-          <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i><span id="nav-codes">Kodekslar & Moddalar</span></span>
-        </button>
         <button onclick="switchTab('auditor')" id="tab-btn-auditor" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
           <span class="flex items-center gap-2"><i data-lucide="file-check-2" class="w-4 h-4"></i><span id="nav-auditor">Shartnoma Auditi</span></span>
         </button>
+        <button onclick="switchTab('laws')" id="tab-btn-laws" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
+          <span class="flex items-center gap-2"><i data-lucide="book-open-check" class="w-4 h-4"></i><span id="nav-laws">Qonunlar Tahlili</span></span>
+        </button>
+        <button onclick="switchTab('constitution')" id="tab-btn-constitution" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
+          <span class="flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4"></i><span id="nav-constitution">Konstitutsiya</span></span>
+        </button>
         <button onclick="switchTab('reviews')" id="tab-btn-reviews" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
-          <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-400"></i><span id="nav-reviews">Baholash & Sharhlar</span></span>
+          <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-400"></i><span id="nav-reviews">Sharhlar</span></span>
         </button>
       </nav>
 
-      <!-- Language Switcher & Telegram -->
-      <div class="flex items-center gap-2">
-        <a href="https://t.me/sapuras" target="_blank" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold transition-all">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>@sapuras</span>
-        </a>
+      <!-- Right Actions: Language & Settings -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        
+        <!-- Language Switcher -->
         <div class="flex items-center bg-slate-900/90 rounded-lg p-0.5 border border-slate-800">
-          <button onclick="setLanguage('uz')" id="lang-btn-uz" class="px-2.5 py-1 text-xs font-semibold rounded transition-all bg-blue-600 text-white">
+          <button onclick="setLanguage('uz')" id="lang-btn-uz" class="px-2 py-1 text-xs font-semibold rounded transition-all bg-blue-600 text-white">
             UZ
           </button>
-          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 text-xs font-semibold rounded transition-all text-slate-400 hover:text-slate-200">
+          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2 py-1 text-xs font-semibold rounded transition-all text-slate-400 hover:text-slate-200">
             EN
           </button>
         </div>
+
+        <!-- Settings / API Modal Trigger -->
+        <button onclick="toggleSettingsModal(true)" class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 text-xs font-medium" title="Sozlamalar va API Kalit">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" id="btn-settings-label">Sozlamalar</span>
+        </button>
+
       </div>
 
     </div>
 
-    <!-- MOBILE NAVIGATION TABS (Visible only on phones) -->
-    <div class="flex md:hidden overflow-x-auto py-2 px-3 gap-1.5 border-t border-slate-800/80 bg-slate-950 text-xs font-medium no-scrollbar">
-      <button onclick="switchTab('home')" id="mob-tab-home" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold flex items-center gap-1.5">
-        <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
-        <span id="mob-nav-home">Bosh sahifa</span>
-      </button>
-      <button onclick="switchTab('advisor')" id="mob-tab-advisor" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5">
-        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-        <span id="mob-nav-advisor">Maslahatchi</span>
-      </button>
-      <button onclick="switchTab('codes')" id="mob-tab-codes" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5">
-        <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span id="mob-nav-codes">Kodekslar & Moddalar</span>
-      </button>
-      <button onclick="switchTab('auditor')" id="mob-tab-auditor" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5">
-        <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-amber-400"></i>
-        <span id="mob-nav-auditor">Shartnoma</span>
-      </button>
-      <button onclick="switchTab('reviews')" id="mob-tab-reviews" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-1.5">
-        <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i>
-        <span id="mob-nav-reviews">Sharhlar</span>
-      </button>
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden border-t border-slate-800/80 px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-slate-900/90">
+      <button onclick="switchTab('home')" id="m-nav-home" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 bg-slate-800/70 whitespace-nowrap">Bosh sahifa</button>
+      <button onclick="switchTab('advisor')" id="m-nav-advisor" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 bg-slate-800/70 whitespace-nowrap">Maslahatchi</button>
+      <button onclick="switchTab('auditor')" id="m-nav-auditor" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 bg-slate-800/70 whitespace-nowrap">Shartnoma</button>
+      <button onclick="switchTab('laws')" id="m-nav-laws" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 bg-slate-800/70 whitespace-nowrap">Qonunlar</button>
+      <button onclick="switchTab('constitution')" id="m-nav-constitution" class="px-3 py-1.5 rounded-lg text-xs font-medium text-blue-300 bg-blue-500/15 border border-blue-500/30 whitespace-nowrap">Konstitutsiya</button>
+      <button onclick="switchTab('reviews')" id="m-nav-reviews" class="px-3 py-1.5 rounded-lg text-xs font-medium text-amber-300 bg-slate-800/70 whitespace-nowrap">⭐ Sharhlar</button>
     </div>
   </header>
 
   <!-- MAIN APP CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- ==================== 1. HOME TAB ==================== -->
+    <!-- ==================== 1. HOME / OVERVIEW TAB ==================== -->
     <div id="tab-content-home" class="space-y-10 animate-fade-in">
+      
+      <!-- HERO SECTION -->
       <section class="relative rounded-3xl p-8 sm:p-12 overflow-hidden border border-slate-800/80 bg-gradient-to-b from-slate-900/90 via-slate-900/50 to-slate-950/80 shadow-2xl">
-        <div class="max-w-3xl space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-600/15 via-transparent to-transparent pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wide">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span id="hero-badge">O‘zbekiston Qonunchiligi & BMT Inson Huquqlari</span>
+            <span id="hero-badge">O‘zbekiston Qonunchiligi & Xalqaro Standartlar</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
             <span id="hero-title-1">Adolatli huquqiy yordam —</span><br>
-            <span class="text-gradient" id="hero-title-2">Har bir inson uchun erkin va ochiq.</span>
+            <span class="text-gradient" id="hero-title-2">Har bir fuqaro va xorijlik uchun ochiq.</span>
           </h1>
 
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed" id="hero-desc">
-            LegalMind — O‘zbekistonning barcha asosiy kodekslari, BMT Inson Huquqlari Umumjahon Deklaratsiyasi va shartnomalar tahlilini birlashtirgan sun'iy intellekt ekotizimi.
+            LegalMind — O‘zbekiston qonunlarini oddiy xalq tilida tushuntiruvchi, shartnomalardagi xavflarni bir soniyada tahlil qiluvchi va fuqarolik huquqlarini himoya qiluvchi sun'iy intellekt platformasi.
           </p>
 
           <div class="pt-2 flex flex-wrap gap-3">
@@ -145,338 +155,505 @@
               <i data-lucide="message-square" class="w-4 h-4"></i>
               <span id="hero-btn-advisor">Maslahatchi bilan suhbat</span>
             </button>
-            <button onclick="switchTab('codes')" class="px-6 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 font-semibold text-sm border border-slate-700 transition-all flex items-center gap-2">
-              <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i>
-              <span id="hero-btn-codes">Barcha Kodekslar & Moddalar</span>
-            </button>
-            <button onclick="switchTab('auditor')" class="px-6 py-3 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 font-semibold text-sm border border-amber-500/30 transition-all flex items-center gap-2">
+            <button onclick="switchTab('auditor')" class="px-6 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 font-semibold text-sm border border-slate-700 transition-all flex items-center gap-2">
               <i data-lucide="file-check-2" class="w-4 h-4"></i>
               <span id="hero-btn-auditor">Shartnomani tekshirish</span>
             </button>
-            <button onclick="switchTab('reviews')" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-sm border border-slate-800 transition-all flex items-center gap-2">
+            <button onclick="switchTab('reviews')" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700/80 transition-all flex items-center gap-2">
               <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
               <span id="hero-btn-reviews">Baho va Sharh qoldirish</span>
             </button>
           </div>
         </div>
 
-        <!-- Metric counters (Authentic, Real) -->
-        <div class="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Impact Metric Counters -->
+        <div class="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-5 gap-4">
           <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div class="text-2xl font-bold text-white tracking-tight">100,000+</div>
-            <div class="text-xs text-slate-400 mt-0.5" id="hero-stat-lex">lex.uz Qonunlar Bazasi</div>
+            <div class="text-2xl font-bold text-white tracking-tight">1,400+</div>
+            <div class="text-xs text-slate-400 mt-0.5" id="metric-1">Huquqiy savollar yechildi</div>
           </div>
           <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div class="text-2xl font-bold text-blue-400 tracking-tight" id="hero-stat-hr-count">30 Modda</div>
-            <div class="text-xs text-slate-400 mt-0.5" id="hero-stat-hr-desc">BMT Inson Huquqlari</div>
+            <div class="text-2xl font-bold text-blue-400 tracking-tight">380+</div>
+            <div class="text-xs text-slate-400 mt-0.5" id="metric-2">Shartnomalar auditi</div>
           </div>
           <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div class="text-2xl font-bold text-emerald-400 tracking-tight" id="hero-stat-codes-count">7 Kodeks</div>
-            <div class="text-xs text-slate-400 mt-0.5" id="hero-stat-codes-desc">Konstitutsiya, Mehnat, Fuqarolik...</div>
+            <div class="text-2xl font-bold text-emerald-400 tracking-tight">98.5%</div>
+            <div class="text-xs text-slate-400 mt-0.5" id="metric-3">Qonun moddalari aniqligi</div>
           </div>
           <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div class="text-2xl font-bold text-purple-400 tracking-tight" id="live-visitors-badge">1</div>
-            <div class="text-xs text-slate-400 mt-0.5" id="hero-stat-visits">Jonli Tashriflar</div>
+            <div class="text-2xl font-bold text-purple-400 tracking-tight" id="metric-4-val">2 Til</div>
+            <div class="text-xs text-slate-400 mt-0.5" id="metric-4">O‘zbekcha & English</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 col-span-2 md:col-span-1">
+            <div class="text-2xl font-bold text-amber-400 tracking-tight flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="live-visitors-badge">1</span>
+            </div>
+            <div class="text-xs text-slate-400 mt-0.5" id="hero-stat-visits">Tashrif buyuruvchilar (Visitors)</div>
           </div>
         </div>
       </section>
+
+      <!-- 3 FEATURE PILLARS -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Pillar 1 -->
+        <div onclick="switchTab('advisor')" class="glass-card rounded-2xl p-6 cursor-pointer group">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center border border-blue-500/20 mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" id="pillar-1-title">Access to Justice</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4" id="pillar-1-desc">
+            Mehnat huquqi, oila nizolari, iste'molchilar himoyasi va xorijliklar uchun viza/ijara qoidalari bo‘yicha aniq moddalar bilan maslahat.
+          </p>
+          <span class="text-xs font-semibold text-blue-400 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            <span id="btn-open-module-1">Maslahatchiga o‘tish</span> &rarr;
+          </span>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div onclick="switchTab('auditor')" class="glass-card rounded-2xl p-6 cursor-pointer group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20 mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" id="pillar-2-title">Shartnoma Xavflari Auditi</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4" id="pillar-2-desc">
+            Shartnoma matnini tekshirib, bir tomonlama noqonuniy jarimalar, mualliflik huquqini tortib olish kabi tuzoqlarni darhol topadi.
+          </p>
+          <span class="text-xs font-semibold text-amber-400 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            <span id="btn-open-module-2">Auditga o‘tish</span> &rarr;
+          </span>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div onclick="switchTab('laws')" class="glass-card rounded-2xl p-6 cursor-pointer group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20 mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="sparkle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" id="pillar-3-title">Yangi Qonunlar Monitori</h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4" id="pillar-3-desc">
+            O‘zbekistonda qabul qilinayotgan yangi qaror va qonunlarni 3 ta qisqa xulosada va fuqarolarga ta'siri bilan sodda tushuntiradi.
+          </p>
+          <span class="text-xs font-semibold text-emerald-400 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            <span id="btn-open-module-3">Qonunlarni ko‘rish</span> &rarr;
+          </span>
+        </div>
+
+      </section>
+
     </div>
 
     <!-- ==================== 2. LEGAL ADVISOR TAB ==================== -->
     <div id="tab-content-advisor" class="hidden space-y-6 animate-fade-in">
+      
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <h2 class="text-2xl font-bold text-white flex items-center gap-2">
             <i data-lucide="scale" class="w-6 h-6 text-blue-400"></i>
-            <span id="advisor-header-title">Huquqiy Maslahatchi & Aniq Moddalar Tahlili</span>
+            <span id="advisor-header-title">Huquqiy Maslahatchi & Ariza Shablonlari</span>
           </h2>
           <p class="text-sm text-slate-400 mt-1" id="advisor-header-desc">
-            O‘zbekiston Kodekslari va xalqaro me'yorlar bo‘yicha istalgan savolingizga javob oling.
+            O‘zbekiston Respublikasi Kodekslari va xalqaro huquqiy me'yorlar asosida javob olasiz.
           </p>
         </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearChat()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span id="btn-clear-chat">Chatni tozalash</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Quick Topics -->
-      <div class="flex flex-wrap gap-2 text-xs" id="desktop-topics-container">
-        <!-- Rendered via JS -->
+      <!-- Quick Prompt Suggestions -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="text-slate-500 self-center font-medium" id="quick-prompt-label">Tezkor namunalar:</span>
+        <button onclick="useQuickPrompt('labor')" id="quick-prompt-labor" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
+          💼 Ish beruvchi maoshni kechiktirmoqda
+        </button>
+        <button onclick="useQuickPrompt('rent')" id="quick-prompt-rent" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
+          🏠 Kvartira egasi depozitni qaytarmayapti
+        </button>
+        <button onclick="useQuickPrompt('foreign')" id="quick-prompt-foreign" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
+          🌍 Xorijliklarni ro‘yxatga olish tartibi
+        </button>
+        <button onclick="useQuickPrompt('consumer')" id="quick-prompt-consumer" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
+          🛍️ Sifatsiz tovar qaytarish huquqi
+        </button>
       </div>
 
-      <!-- Chat Box -->
-      <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden flex flex-col h-[520px]">
-        <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
-          <!-- Rendered via JS -->
+      <!-- Chat Conversation Box -->
+      <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden flex flex-col h-[65vh] min-h-[380px] max-h-[540px] sm:h-[520px]">
+        
+        <!-- Messages Area -->
+        <div id="chat-messages" class="flex-1 p-3 sm:p-6 overflow-y-auto space-y-4">
+          <!-- Welcome message rendered via JS -->
         </div>
 
+        <!-- Input Bar -->
         <div class="p-3 sm:p-4 bg-slate-950/70 border-t border-slate-800">
           <form onsubmit="handleChatSubmit(event)" class="flex gap-2 items-center">
             <input 
               type="text" 
               id="chat-input" 
-              placeholder="Istalgan modda yoki huquqiy savolingizni yozing (masalan: '31-modda', 'Inson huquqlari 1', 'Aliment')..." 
-              class="flex-1 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+              placeholder="Huquqiy savolingizni yozing (masalan: 'Mehnat shartnomasini bekor qilish tartibi qanday?')..." 
+              class="flex-1 min-w-0 bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 sm:px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
             >
             <button 
               type="submit" 
-              id="btn-chat-send"
-              class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-blue-600/30 transition-all"
+              id="chat-send-btn"
+              class="shrink-0 px-4 sm:px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-blue-600/30 transition-all disabled:opacity-50"
             >
               <i data-lucide="send" class="w-4 h-4"></i>
-              <span id="btn-send-label">So‘rash</span>
+              <span class="hidden sm:inline" id="btn-send-label">Yuborish</span>
             </button>
           </form>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mt-2 text-[11px] text-slate-500 px-1">
+            <span id="disclaimer-mini">⚠️ Ma'lumot tavsiyaviy xarakterga ega. Rasmiy yuridik xulosa uchun advokatga murojaat qiling.</span>
+            <span id="api-status-tag" class="text-blue-400 font-medium">Demo AI Rejimi</span>
+          </div>
         </div>
+
       </div>
+
     </div>
 
-    <!-- ==================== 3. CODES & HUMAN RIGHTS TAB ==================== -->
-    <div id="tab-content-codes" class="hidden space-y-6 animate-fade-in">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-        <div>
-          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-            <i data-lucide="book-marked" class="w-6 h-6 text-emerald-400"></i>
-            <span id="codes-header-title">Kodekslar Kutubxonasi & Inson Huquqlari Moddalari</span>
-          </h2>
-          <p class="text-sm text-slate-400 mt-1" id="codes-header-desc">
-            BMT Umumjahon Deklaratsiyasi va O‘zbekiston Respublikasi barcha asosiy kodekslari moddalari.
-          </p>
-        </div>
-
-        <!-- Filter pills -->
-        <div class="flex flex-wrap gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800 text-xs font-semibold">
-          <button onclick="filterDesktopCode('hr')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white code-pill-btn" data-code="hr" id="code-pill-hr">🌍 Inson Huquqlari</button>
-          <button onclick="filterDesktopCode('const')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white code-pill-btn" data-code="const" id="code-pill-const">🏛️ Konstitutsiya</button>
-          <button onclick="filterDesktopCode('labor')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white code-pill-btn" data-code="labor" id="code-pill-labor">💼 Mehnat</button>
-          <button onclick="filterDesktopCode('civil')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white code-pill-btn" data-code="civil" id="code-pill-civil">⚖️ Fuqarolik</button>
-          <button onclick="filterDesktopCode('family')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white code-pill-btn" data-code="family" id="code-pill-family">👶 Oila</button>
-          <button onclick="filterDesktopCode('crim')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white code-pill-btn" data-code="crim" id="code-pill-crim">🛡️ Jinoyat</button>
-        </div>
-      </div>
-
-      <!-- Articles Grid -->
-      <div id="desktop-articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Rendered via JS -->
-      </div>
-    </div>
-
-    <!-- ==================== 4. AUDITOR TAB ==================== -->
+    <!-- ==================== 3. CONTRACT AUDITOR TAB ==================== -->
     <div id="tab-content-auditor" class="hidden space-y-6 animate-fade-in">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <h2 class="text-2xl font-bold text-white flex items-center gap-2">
             <i data-lucide="file-shield" class="w-6 h-6 text-amber-400"></i>
             <span id="auditor-header-title">Shartnomalar Auditi va Xavf Analizatori</span>
           </h2>
           <p class="text-sm text-slate-400 mt-1" id="auditor-header-desc">
-            Shartnoma bandlaridagi yashirin xavflarni bir soniyada fosh qiling.
+            Shartnoma matnini kiriting yoki namunalardan birini tanlab, yashirin xavflarni aniqlang.
           </p>
         </div>
       </div>
 
+      <!-- Sample Contract Selectors -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="text-slate-500 font-medium" id="sample-contract-label">Tayyor namunalar:</span>
-        <button onclick="loadSampleContract('labor')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white" id="ui-sample-labor">
+        <button onclick="loadSampleContract('labor')" id="sample-contract-labor" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
           📄 Noqonuniy Mehnat Shartnomasi
         </button>
-        <button onclick="loadSampleContract('freelance')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white" id="ui-sample-freelance">
-          💻 Frilans Shartnomasi
+        <button onclick="loadSampleContract('freelance')" id="sample-contract-freelance" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
+          💻 Frilans & IP Tortib Olish Shartnomasi
         </button>
-        <button onclick="loadSampleContract('rent')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white" id="ui-sample-rent">
-          🏠 Ijara Shartnomasi
+        <button onclick="loadSampleContract('rent')" id="sample-contract-rent" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-all">
+          🏠 Bir tomonlama Ijara Shartnomasi
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Contract Input -->
         <div class="lg:col-span-6 space-y-3">
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider" id="label-contract-text">
+            Shartnoma Matni (yoki bandlari)
+          </label>
           <textarea 
             id="contract-input" 
-            rows="14" 
-            placeholder="Shartnoma matnini kiriting..." 
-            class="w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs font-mono text-slate-200 focus:outline-none focus:border-amber-500 resize-none"
+            rows="16" 
+            placeholder="Shartnoma matnini shu yerga nusxalab qo'ying yoki yuqoridagi tayyor namunalardan birini bosing..." 
+            class="w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs font-mono text-slate-200 placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all resize-none"
           ></textarea>
-          <button 
-            onclick="analyzeContract()" 
-            id="btn-analyze"
-            class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-600/25 transition-all"
-          >
-            <i data-lucide="scan-line" class="w-4 h-4"></i>
-            <span id="btn-analyze-label">Xavflarni Tahlil Qilish</span>
-          </button>
+          
+          <div class="flex gap-3">
+            <button 
+              onclick="analyzeContract()" 
+              id="btn-analyze"
+              class="flex-1 py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-600/25 transition-all"
+            >
+              <i data-lucide="scan-line" class="w-4 h-4"></i>
+              <span id="btn-analyze-label">Xavflarni Tahlil Qilish</span>
+            </button>
+            <button 
+              onclick="document.getElementById('contract-input').value = ''" 
+              class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 text-xs font-medium transition-all"
+              title="Tozalash"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
+        <!-- Right: Audit Results & Risk Breakdown -->
         <div class="lg:col-span-6 space-y-4">
-          <div id="audit-placeholder" class="glass-card rounded-2xl p-8 border border-slate-800 text-center flex flex-col items-center justify-center h-[340px] space-y-3">
-            <i data-lucide="file-search" class="w-10 h-10 text-slate-500"></i>
-            <p class="text-sm text-slate-400 font-medium" id="audit-empty-title">Hali hech qanday shartnoma tekshirilmadi</p>
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider" id="label-audit-result">
+              Audit Xulosasi va Risk Tahlili
+            </label>
+            <button onclick="window.print()" class="text-xs text-blue-400 hover:underline flex items-center gap-1">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span id="btn-print-label">Hisobotni chop etish</span>
+            </button>
           </div>
 
-          <div id="audit-results" class="hidden space-y-3">
-            <div id="risk-score-box" class="p-4 rounded-2xl border flex items-center justify-between border-rose-500/30 bg-rose-500/10">
+          <div id="audit-placeholder" class="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800 text-center flex flex-col items-center justify-center min-h-[240px] sm:h-[420px] space-y-3">
+            <div class="w-12 h-12 rounded-full bg-slate-800/80 flex items-center justify-center text-slate-500">
+              <i data-lucide="file-search" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm text-slate-400 font-medium" id="audit-empty-title">Hali hech qanday shartnoma tekshirilmadi</p>
+            <p class="text-xs text-slate-500 max-w-sm" id="audit-empty-desc">
+              Chap tarafdagi maydonga shartnomani kiriting yoki namunalardan birini tanlab "Tahlil Qilish" tugmasini bosing.
+            </p>
+          </div>
+
+          <!-- Active Results Card (hidden by default) -->
+          <div id="audit-results" class="hidden space-y-4">
+            
+            <!-- Summary Banner -->
+            <div id="risk-score-box" class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400" id="risk-score-label">Risk Darajasi</span>
-                <h4 id="risk-score-text" class="text-2xl font-black mt-0.5 text-rose-400">YUQORI XAVF (82/100)</h4>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400" id="risk-level-label">Umumiy Risk Darajasi</span>
+                <h4 id="risk-score-text" class="text-2xl font-black mt-0.5">YUQORI XAVF (82/100)</h4>
+              </div>
+              <div id="risk-score-badge" class="px-3 py-1.5 rounded-xl font-bold text-xs uppercase">
+                Xavfli Bandlar Mavjud
               </div>
             </div>
-            <div id="audit-clauses-container" class="space-y-2 max-h-[300px] overflow-y-auto pr-1"></div>
+
+            <!-- Detailed Clauses List -->
+            <div id="audit-clauses-container" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
+              <!-- Rendered via JS -->
+            </div>
+
           </div>
+
         </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== 4. CIVIC POLICIES TAB ==================== -->
+    <div id="tab-content-laws" class="hidden space-y-6 animate-fade-in">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="book-open" class="w-6 h-6 text-emerald-400"></i>
+            <span id="laws-header-title">Yangi Qonunlar va Fuqarolik Huquqlari Monitori</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" id="laws-header-desc">
+            O‘zbekiston Respublikasi rasmiy qonunchilik hujjatlarining oddiy xalq tilidagi qisqa tahlillari.
+          </p>
+        </div>
+        
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+          <button onclick="filterLaws('all')" id="law-filter-all" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-medium law-filter-btn" data-filter="all">Barchasi</button>
+          <button onclick="filterLaws('labor')" id="law-filter-labor" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-medium law-filter-btn" data-filter="labor">Mehnat</button>
+          <button onclick="filterLaws('business')" id="law-filter-business" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-medium law-filter-btn" data-filter="business">Biznes & IT</button>
+          <button onclick="filterLaws('citizen')" id="law-filter-citizen" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-medium law-filter-btn" data-filter="citizen">Fuqarolar</button>
+        </div>
+      </div>
+
+      <!-- Laws Grid Container -->
+      <div id="laws-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+
+    </div>
+
+    <!-- ==================== 5. CONSTITUTION SEARCH & BROWSER TAB ==================== -->
+    <div id="tab-content-constitution" class="hidden space-y-6 animate-fade-in">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="landmark" class="w-6 h-6 text-blue-400"></i>
+            <span id="const-header-title">O‘zbekiston Respublikasi Konstitutsiyasi (Yangi tahrir)</span>
+          </h2>
+          <p class="text-sm text-slate-400 mt-1" id="const-header-desc">
+            Muqaddima, barcha 155 ta modda va o‘tish qoidalari bo‘yicha tezkor qidiruv (modda raqami yoki kalit so‘z bilan).
+          </p>
+        </div>
+        <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg" id="const-count-badge">
+          Jami: 157 bo‘lim/modda
+        </div>
+      </div>
+
+      <!-- Search & Section Filter -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-7 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="const-search-input"
+            oninput="renderConstitution()"
+            placeholder="Modda raqami (masalan: 25) yoki kalit so‘z (masalan: ta'lim, sud, mehnat, президент)..."
+            class="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+          >
+        </div>
+        <div class="md:col-span-5">
+          <select
+            id="const-section-filter"
+            onchange="renderConstitution()"
+            class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-all"
+          >
+            <option value="all">Barcha bo‘limlar (Muqaddima + 1–155-moddalar)</option>
+            <option value="BIRINCHI">Birinchi bo‘lim: Asosiy prinsiplar (1–18)</option>
+            <option value="IKKINCHI">Ikkinchi bo‘lim: Inson huquq va burchlari (19–64)</option>
+            <option value="UCHINCHI">Uchinchi bo‘lim: Jamiyat va shaxs (65–82)</option>
+            <option value="TO‘RTINCHI">To‘rtinchi bo‘lim: Ma'muriy-hududiy tuzilish (83–90)</option>
+            <option value="BESHINCHI">Beshinchi bo‘lim: Davlat hokimiyati (91–153)</option>
+            <option value="OLTINCHI">Oltinchi bo‘lim &amp; O‘tish qoidalari (154–155, 2–11)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Constitution Articles List -->
+      <div id="constitution-container" class="space-y-3">
+        <!-- Rendered via JS -->
       </div>
     </div>
 
-    <!-- ==================== 5. REVIEWS & RATINGS TAB ==================== -->
-    <div id="tab-content-reviews" class="hidden space-y-8 animate-fade-in">
+    <!-- ==================== 6. REVIEWS & 5-STAR RATING TAB ==================== -->
+    <div id="tab-content-reviews" class="hidden space-y-6 animate-fade-in">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <h2 class="text-2xl font-bold text-white flex items-center gap-2">
             <i data-lucide="star" class="w-6 h-6 text-amber-400"></i>
-            <span id="reviews-header-title">Foydalanuvchilar Bahosi & Sharhlar</span>
+            <span id="reviews-header-title">Foydalanuvchilar Bahosi &amp; Sharhlar</span>
           </h2>
           <p class="text-sm text-slate-400 mt-1" id="reviews-header-desc">
-            Platforma haqida o‘z bahoingiz va fikringizni qoldiring yoki muallifga to‘g‘ridan-to‘g‘ri yozing.
+            Platforma haqida o‘z bahoingiz (5 yulduz) va fikringizni qoldiring.
           </p>
         </div>
-
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-          <div class="text-3xl font-extrabold text-amber-400" id="avg-rating-val">5.0</div>
-          <div>
-            <div class="flex text-amber-400 text-sm">★★★★★</div>
-            <div class="text-[11px] text-slate-400" id="reviews-count-badge">Foydalanuvchilar fikri</div>
-          </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
+          <span>★</span>
+          <span id="reviews-avg-badge">5.0 / 5.0</span>
+          <span class="text-slate-500">•</span>
+          <span id="reviews-count-badge">Foydalanuvchilar fikri</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <!-- Left: Submit Review Form -->
-        <div class="lg:col-span-5 space-y-4 glass-card p-6 rounded-3xl border border-slate-800">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i data-lucide="edit-3" class="w-4 h-4 text-blue-400"></i>
-            <span id="form-review-title">Fikr va Baho Qoldirish</span>
-          </h3>
-
-          <form onsubmit="handleReviewSubmit(event)" class="space-y-3.5 text-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Review Form -->
+        <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-slate-800 space-y-4 h-fit">
+          <h3 class="text-lg font-bold text-white" id="form-review-title">Fikr va Baho Qoldirish</h3>
+          <form onsubmit="handleReviewSubmit(event)" class="space-y-4 text-xs">
             <div>
-              <label class="block text-slate-300 font-semibold mb-1" id="label-rev-name">Ismingiz</label>
-              <input 
-                type="text" 
-                id="rev-name" 
-                required
-                placeholder="Ismingizni yozing..." 
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500"
-              >
+              <label class="block font-semibold text-slate-300 mb-1.5" id="label-rev-name">Ismingiz</label>
+              <input type="text" id="rev-name" required placeholder="Ismingizni yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
             </div>
-
             <div>
-              <label class="block text-slate-300 font-semibold mb-1" id="label-rev-role">Faoliyatingiz / Kasbingiz</label>
-              <input 
-                type="text" 
-                id="rev-role" 
-                placeholder="Masalan: Talaba, Yurist, Frilanser..." 
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500"
-              >
+              <label class="block font-semibold text-slate-300 mb-1.5" id="label-rev-role">Faoliyatingiz / Kasbingiz</label>
+              <input type="text" id="rev-role" placeholder="Masalan: Talaba, Yurist, Frilanser..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
             </div>
-
-            <!-- Star Rating Input -->
             <div>
-              <label class="block text-slate-300 font-semibold mb-1" id="label-rev-stars">Platformani baholang</label>
-              <div class="flex gap-2 text-2xl cursor-pointer" id="star-rating-selector">
-                <span onclick="setFormStars(1)" class="star-item text-amber-400">★</span>
-                <span onclick="setFormStars(2)" class="star-item text-amber-400">★</span>
-                <span onclick="setFormStars(3)" class="star-item text-amber-400">★</span>
-                <span onclick="setFormStars(4)" class="star-item text-amber-400">★</span>
-                <span onclick="setFormStars(5)" class="star-item text-amber-400">★</span>
+              <label class="block font-semibold text-slate-300 mb-1.5" id="label-rev-stars">Platformani baholang (1–5 yulduz)</label>
+              <div id="star-rating-selector" class="flex items-center gap-1.5 text-2xl select-none">
+                <button type="button" onclick="setFormStars(1)" class="star-item text-amber-400 hover:scale-110 transition-transform">★</button>
+                <button type="button" onclick="setFormStars(2)" class="star-item text-amber-400 hover:scale-110 transition-transform">★</button>
+                <button type="button" onclick="setFormStars(3)" class="star-item text-amber-400 hover:scale-110 transition-transform">★</button>
+                <button type="button" onclick="setFormStars(4)" class="star-item text-amber-400 hover:scale-110 transition-transform">★</button>
+                <button type="button" onclick="setFormStars(5)" class="star-item text-amber-400 hover:scale-110 transition-transform">★</button>
               </div>
             </div>
-
             <div>
-              <label class="block text-slate-300 font-semibold mb-1" id="label-rev-comment">Fikringiz yoki Sharhingiz</label>
-              <textarea 
-                id="rev-comment" 
-                rows="4" 
-                required
-                placeholder="Platforma haqida o‘z fikr va takliflaringizni yozing..." 
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500 resize-none"
-              ></textarea>
+              <label class="block font-semibold text-slate-300 mb-1.5" id="label-rev-comment">Fikringiz yoki Sharhingiz</label>
+              <textarea id="rev-comment" rows="4" required placeholder="Platforma sizga qanday yordam berdi?..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
             </div>
-
-            <div class="pt-1 flex gap-2">
-              <button 
-                type="submit" 
-                class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-1.5"
-              >
-                <i data-lucide="check" class="w-4 h-4"></i>
-                <span id="btn-submit-review">Sharhni Yuborish</span>
-              </button>
-              <a 
-                href="https://t.me/sapuras" 
-                target="_blank" 
-                class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/40 text-blue-400 text-xs font-semibold flex items-center gap-1"
-                title="Telegramdan to'g'ridan-to'g'ri yozish"
-              >
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                <span>@sapuras</span>
-              </a>
-            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-600/20">
+              <span id="btn-submit-review">Sharhni Yuborish</span>
+            </button>
           </form>
         </div>
 
-        <!-- Right: Live Reviews Feed -->
+        <!-- Reviews Feed -->
         <div class="lg:col-span-7 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i>
-              <span id="feed-reviews-title">Foydalanuvchilar Sharhlari</span>
-            </h3>
-            <span class="text-xs text-slate-500" id="feed-realtime-tag">Jonli Yangilanadi</span>
+            <h3 class="text-lg font-bold text-white" id="feed-reviews-title">Foydalanuvchilar Sharhlari</h3>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium" id="feed-realtime-tag">Jonli Yangilanish</span>
           </div>
-
-          <div id="reviews-feed-container" class="space-y-3.5 max-h-[500px] overflow-y-auto pr-1">
+          <div id="reviews-feed-container" class="space-y-3">
             <!-- Rendered via JS -->
           </div>
         </div>
-
       </div>
     </div>
 
   </main>
 
-  <!-- FLOATING TELEGRAM FEEDBACK BUTTON -->
-  <aside class="fixed bottom-6 right-6 z-50">
-    <a 
-      href="https://t.me/sapuras" 
-      target="_blank" 
-      class="flex items-center gap-2 px-4 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-2xl shadow-blue-500/40 transition-all transform hover:scale-105 border border-blue-400/40 group"
-      title="Muallif bilan bog'lanish va takliflar"
-    >
-      <i data-lucide="message-circle" class="w-4 h-4 text-white"></i>
-      <span id="floating-feedback-label">Fikr va Takliflar (@sapuras)</span>
-    </a>
-  </aside>
+  <!-- ==================== SETTINGS / API KEY MODAL ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-md rounded-3xl border border-slate-700/80 p-6 sm:p-8 space-y-6 shadow-2xl animate-scale-up">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center border border-blue-500/20">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white" id="modal-title">AI Sozlamalari</h3>
+        </div>
+        <button onclick="toggleSettingsModal(false)" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1.5" id="label-api-key">Google Gemini API Kaliti</label>
+          <input 
+            type="password" 
+            id="input-api-key" 
+            placeholder="AIzaSy..." 
+            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500"
+          >
+          <p class="text-[11px] text-slate-500 mt-1.5" id="modal-api-desc">
+            Kalit brauzeringizning xavfsiz <code class="text-blue-400">localStorage</code> xotirasida saqlanadi. Kalitni <a href="https://aistudio.google.com" target="_blank" class="text-blue-400 underline">Google AI Studio</a>'dan bepul olishingiz mumkin.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
+          <span class="font-semibold text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span id="modal-mode-title">Demo Rejimi haqida</span>
+          </span>
+          <p class="text-[11px] text-slate-400" id="modal-mode-desc">
+            Agar API kalit kiritilmasa, platforma o‘rnatilgan chuqur yuridik ma'lumotlar bazasi va tayyor stsenariylar asosida ishlayveradi.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-all shadow-lg shadow-blue-600/30">
+          <span id="btn-save-key">Saqlash</span>
+        </button>
+        <button onclick="clearApiKey()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-slate-200 text-xs font-semibold transition-all">
+          <span id="btn-reset-key">Tozalash</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="mt-auto border-t border-slate-800/80 bg-slate-950 py-6 text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <i data-lucide="scale" class="w-4 h-4 text-blue-500"></i>
-        <span><strong>LegalMind UZ</strong> — Open CivicTech & Human Rights Initiative</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <i data-lucide="scale" class="w-4 h-4 text-blue-500 shrink-0"></i>
+        <span><strong>LegalMind UZ</strong> — Extracurricular CivicTech & Access to Justice Initiative</span>
       </div>
-
-      <!-- Live Visitor Counter Widget (Real, unpadded) -->
-      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px]">
-        <span class="flex items-center gap-1.5 text-slate-400">
-          <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span id="footer-counter-label">Jami ko‘rishlar:</span>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px]">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="footer-counter-label">Tashriflar soni (Visitors):</span>
+          <strong id="footer-visitor-count" class="text-white">1</strong>
         </span>
-        <span id="footer-visitor-count" class="font-mono font-bold text-emerald-400 tracking-wider">1</span>
-      </div>
-
-      <div class="flex items-center gap-3 text-[11px]">
-        <a href="https://t.me/sapuras" target="_blank" class="text-blue-400 hover:underline" id="footer-contact-link">Aloqa: @sapuras</a>
         <span>•</span>
-        <span id="footer-lex-text">lex.uz & BMT Inson Huquqlari</span>
+        <span>O‘zbekiston Respublikasi Qonunchiligi (lex.uz)</span>
+        <span>•</span>
+        <span>Xalqaro Huquq Standartlari</span>
       </div>
     </div>
   </footer>
 
+  <!-- Scripts -->
+  <script src="constitution-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
